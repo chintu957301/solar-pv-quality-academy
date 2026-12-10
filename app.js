@@ -178,20 +178,97 @@ function renderCourseDetail(){
   showLesson(activeLesson);
 }
 function showLesson(i){
-  activeLesson=i;const c=activeCourse;if(!c)return;
-  const l=c.lessons[i],key=lessonKey(c,i),isDone=completed.includes(key);
-  const box=$("lessonContent");if(!box)return;
+  activeLesson=i;
+  const c=activeCourse;
+  if(!c)return;
+
+  const l=c.lessons[i];
+  const key=lessonKey(c,i);
+  const isDone=completed.includes(key);
+  const box=$("lessonContent");
+  if(!box)return;
+
+  const courseIndex=courses.indexOf(c);
+
+  const fqcLessons=[
+    {
+      heading:"FQC Role and Inspection Sequence",
+      sections:[
+        ["Purpose of FQC","Final Quality Control verifies that every solar module meets approved electrical, safety, visual, traceability and packing requirements before release."],
+        ["Inspection sequence","After curing: sun simulator calibration → power testing → Hi-Pot → EL front and back → RFID verification → 360° visual inspection → grading and binning → packing verification."],
+        ["Quality engineer responsibilities","Verify product model, serial number, test results, visual condition, customer requirements and traceability. Stop and escalate any abnormal result."],
+        ["Records to maintain","Shift production report, serial number traceability, test reports, defect records, rework records, rejection details and pallet-wise data."],
+        ["Important control","Never release a module based only on visual appearance. All required tests and records must be acceptable."]
+      ]
+    },
+    {
+      heading:"Sun Simulator and IV Curve Testing",
+      sections:[
+        ["Purpose","The sun simulator measures the module's electrical output under controlled test conditions."],
+        ["Important parameters","Pmax, Voc, Isc, Vmp, Imp, Fill Factor and efficiency."],
+        ["Testing sequence","Check equipment status and calibration, verify the reference module, confirm product selection, scan module serial number, run the test and review the result."],
+        ["IV curve understanding","The IV curve shows the relationship between current and voltage. Check curve shape and measured values for abnormalities."],
+        ["Abnormal results","Investigate low power, unusual curve shape, unstable readings and parameter mismatch. Check test setup, module condition and calibration before deciding disposition."],
+        ["Records","Maintain serial number, measured parameters, equipment ID, calibration status, date, shift and result."]
+      ]
+    },
+    {
+      heading:"Electrical Safety Tests: Hi-Pot, IR and Continuity",
+      sections:[
+        ["Hi-Pot test","Checks the electrical insulation integrity between the circuit and accessible conductive parts, according to the approved test procedure."],
+        ["Insulation Resistance","IR testing evaluates insulation resistance. Follow the approved connection method, voltage, duration and acceptance criteria."],
+        ["Ground continuity","Checks the electrical continuity of the protective grounding path where applicable."],
+        ["Safety precautions","Only trained and authorized operators should perform these tests. Use the specified safety interlocks and never touch the module or test connections during an energized test."],
+        ["Failure handling","Stop the test, identify the serial number, isolate the module and inform the responsible quality and maintenance teams. Retest only according to the approved procedure."],
+        ["Acceptance criteria","Use the current approved product specification and customer requirements. Do not assume one plant's voltage or limit applies to every module."]
+      ]
+    },
+    {
+      heading:"EL Inspection, RFID and Visual Quality",
+      sections:[
+        ["EL inspection","Electroluminescence imaging helps identify cell and interconnection defects that may not be visible during normal visual inspection."],
+        ["Common EL observations","Cell cracks, dark areas, inactive regions, finger interruptions, broken interconnections and soldering-related abnormalities."],
+        ["Front and back inspection","Check both EL images as required by the control plan. Compare defects against approved defect standards."],
+        ["RFID and traceability","Verify that the RFID information matches the module serial number and production records."],
+        ["360-degree visual inspection","Inspect glass, cells, frame, corners, junction box, cables, connectors, labels and overall cleanliness."],
+        ["Disposition","Classify defects using the approved grading standard. Record the defect, serial number, location and action taken."]
+      ]
+    },
+    {
+      heading:"Grading, Binning and Packing Release",
+      sections:[
+        ["Grading","Assign the module grade according to the approved visual, electrical and EL acceptance criteria."],
+        ["Binning","Verify that modules are grouped correctly according to power class and customer requirements."],
+        ["Packing inspection","Check carton condition, corner protection, separators, edge protectors, straps, stretch film and pallet stability."],
+        ["Label verification","Confirm model, rating, serial number, quantity, barcode and customer details against approved packing documents."],
+        ["Final release","Verify pallet-wise records, packing quantity, inspection status and required documents before release."],
+        ["Common mistakes","Wrong label, mixed power bins, missing protection, incorrect quantity, damaged packaging and incomplete traceability."],
+        ["FQC responsibility","Do not release a pallet when any required inspection, record or approval is incomplete."]
+      ]
+    }
+  ];
+
+  const detail=courseIndex===3?fqcLessons[i]:null;
+
   box.innerHTML=`<article class="lesson-content">
-  <span>LESSON ${i+1} OF ${c.lessons.length}</span><h2>${esc(l[0])}</h2>
-  <h3>Concept</h3><p>${esc(l[1])}</p>
-  <h3>Practical quality engineer focus</h3><p>${esc(l[2])}</p>
-  <div class="lesson-actions"><button class="primary-btn" onclick="toggleLesson('${key}')">${isDone?"✓ Completed — mark incomplete":"Mark lesson complete"}</button>
-  ${i>0?`<button class="secondary-btn" onclick="showLesson(${i-1})">Previous</button>`:""}
-  ${i<c.lessons.length-1?`<button class="secondary-btn" onclick="showLesson(${i+1})">Next lesson →</button>`:""}
-  </div></article>`;
+    <span>LESSON ${i+1} OF ${c.lessons.length}</span>
+    <h2>${esc(l[0])}</h2>
+    ${detail?detail.sections.map(s=>`
+      <h3>${esc(s[0])}</h3>
+      <p>${esc(s[1])}</p>
+    `).join(""):`
+      <h3>Concept</h3><p>${esc(l[1])}</p>
+      <h3>Practical quality engineer focus</h3><p>${esc(l[2])}</p>
+    `}
+    <div class="lesson-actions">
+      <button class="primary-btn" onclick="toggleLesson('${key}')">${isDone?"✓ Completed — mark incomplete":"Mark lesson complete"}</button>
+      ${i>0?`<button class="secondary-btn" onclick="showLesson(${i-1})">Previous</button>`:""}
+      ${i<c.lessons.length-1?`<button class="secondary-btn" onclick="showLesson(${i+1})">Next lesson →</button>`:""}
+    </div>
+  </article>`;
+
   document.querySelectorAll(".lesson-link").forEach((b,n)=>b.classList.toggle("active",n===i));
 }
-function toggleLesson(key){
   if(completed.includes(key))completed=completed.filter(x=>x!==key);
   else completed.push(key);
   saveProgress();renderCourseDetail();toast("Progress updated");
