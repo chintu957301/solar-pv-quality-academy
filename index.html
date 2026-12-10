@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10243a">
+  <meta name="description" content="Solar PV Quality Academy — practical solar module manufacturing and quality learning.">
+  <title>Solar PV Quality Academy</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Solar PV Quality Academy home">
+      <span class="brand-mark">☀</span>
+      <span><strong>Solar PV</strong><small>QUALITY ACADEMY</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="plan-pill">FREE PLAN</span>
+      <button id="installBtn" class="icon-btn" hidden>Install</button>
+      <button id="menuBtn" class="icon-btn" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="profile-card">
+        <div class="avatar">S</div>
+        <div><strong>Student workspace</strong><small>Learning mode · English</small></div>
+      </div>
+      <nav>
+        <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-item" data-page="courses">▤ <span>Courses</span></button>
+        <button class="nav-item" data-page="calculators">∑ <span>Calculators</span></button>
+        <button class="nav-item" data-page="notes">✎ <span>My notes</span></button>
+        <button class="nav-item" data-page="quiz">✓ <span>Quick quiz</span></button>
+        <button class="nav-item" data-page="about">ⓘ <span>About academy</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="offline-dot"></span> Offline-ready lessons
+        <small>Version 0.3 · Prototype</small>
+      </div>
+    </aside>
+
+    <main id="main" class="main-content">
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">SOLAR PV LEARNING PLATFORM</p>
+          <h1>Build real-world<br><span>quality expertise.</span></h1>
+          <p class="welcome-copy">Learn solar module manufacturing, testing, inspection and quality systems — from fundamentals to shop-floor practice.</p>
+          <button class="primary-btn" data-goto="courses">Explore courses <span>→</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div><div class="panel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="hero-caption">LEARN · APPLY · IMPROVE</div>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><span class="stat-icon blue">▤</span><div><strong id="courseCount">10</strong><small>Learning modules</small></div></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><div><strong id="completedCount">0</strong><small>Lessons completed</small></div></article>
+        <article class="stat-card"><span class="stat-icon amber">◷</span><div><strong id="progressPercent">0%</strong><small>Overall progress</small></div></article>
+      </section>
+
+      <section class="section-heading"><div><p class="eyebrow">YOUR LEARNING PATH</p><h2>Continue learning</h2></div><button class="text-btn" data-goto="courses">View all courses →</button></section>
+      <section id="continueGrid" class="course-grid"></section>
+
+      <section class="section-heading"><div><p class="eyebrow">PRACTICAL TOOLS</p><h2>Quality engineer toolkit</h2></div></section>
+      <section class="tool-grid">
+        <button class="tool-card" data-goto="calculators"><span>∑</span><strong>Engineering calculators</strong><small>CTM loss, FF, efficiency, yield</small></button>
+        <button class="tool-card" data-goto="notes"><span>✎</span><strong>Personal notes</strong><small>Save your shop-floor learning</small></button>
+        <button class="tool-card" data-goto="quiz"><span>✓</span><strong>Knowledge check</strong><small>Test key quality concepts</small></button>
+      </section>
+      <footer>© 2026 Solar PV Quality Academy <span>Independent learning platform · Not affiliated with any manufacturer</span></footer>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
