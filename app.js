@@ -1,96 +1,326 @@
-const courses=[
-{id:"fundamentals",title:"Solar PV Fundamentals",icon:"☀",level:"Basic",premium:false,desc:"PV basics, module construction, electrical parameters and datasheets.",lessons:[
-["PV module basics","A solar PV module converts sunlight into DC electrical energy using interconnected photovoltaic cells. A module combines cells, encapsulant, glass, backsheet or rear glass, frame, junction box and cables.","Key terms: cell, string, module, array, STC, nameplate power. A module rating is normally stated in watts-peak (Wp) under Standard Test Conditions."],
-["Electrical parameters","Pmax is maximum power. Voc is open-circuit voltage. Isc is short-circuit current. Vmp and Imp are voltage and current at maximum power. Fill Factor (FF) describes the squareness of the I–V curve.","FF (%) = [Pmax ÷ (Voc × Isc)] × 100. Always use values from the same test condition and report."],
-["STC and datasheet","Standard Test Conditions are irradiance 1000 W/m², cell temperature 25°C and reference spectrum AM1.5G.","Field measurements vary with irradiance, cell temperature, spectrum, so compare results only after considering measurement conditions."]
+
+const courses = [
+{
+id:"fundamentals",title:"Solar PV Fundamentals",icon:"☀",level:"Basic",premium:false,
+desc:"PV basics, module construction, electrical parameters and datasheets.",
+lessons:[
+["Introduction to Solar PV","A photovoltaic module converts sunlight into DC electrical energy through the photovoltaic effect. Cells are interconnected to form a module; modules are connected to form strings and arrays.","FQC focus: Understand module nameplate, serial number, rated power and approved datasheet."],
+["Solar cell and module construction","A typical module contains solar cells, front glass, encapsulant, rear glass or backsheet, frame, junction box, bypass diodes and output cables.","Check material identity, orientation, cleanliness and BOM conformity."],
+["Electrical parameters","Pmax is maximum power. Voc is open-circuit voltage. Isc is short-circuit current. Vmp and Imp are voltage and current at maximum power.","FF (%) = Pmax ÷ (Voc × Isc) × 100. Use readings from the same test condition."],
+["STC and NOCT","STC generally means irradiance 1000 W/m², cell temperature 25°C and reference spectrum AM1.5G. NOCT is a different operating reference.","Do not compare field readings directly with STC nameplate values without considering irradiance and temperature."],
+["Datasheet interpretation","A module datasheet specifies electrical ratings, dimensions, mechanical limits, operating conditions and safety information.","FQC must verify the correct model, wattage, drawing revision and customer requirements."]
 ]},
-{id:"manufacturing",title:"Solar Module Manufacturing",icon:"⚙",level:"Basic",premium:false,desc:"Understand the process from cell loading and stringing to packing.",lessons:[
-["End-to-end process flow","A typical flow: cell loading and cutting → stringing → layup → pre-EL → lamination → post-lamination EL → visual inspection → framing → junction-box fixing and soldering → potting → curing → testing → final inspection → packing → PDI → dispatch.","Actual sequences differ by factory, technology and equipment. Use the approved site process flow as the controlling document."],
-["Stringing and layup","Stringing connects cells with ribbons to form strings. Layup positions glass, encapsulant, strings and rear encapsulant or glass in the required stack-up.","Typical checks include cell alignment, ribbon placement, solder quality, cell spacing, string length, offsets and cleanliness."],
-["Lamination and post-lamination inspection","Lamination bonds the module stack using a controlled recipe. Post-lamination EL can reveal electrically active defects such as cracks, inactive areas and interconnection issues.","Check recipe traceability, material lot, vacuum/temperature/time records and EL image review against approved criteria."]
+{
+id:"manufacturing",title:"Solar Module Manufacturing",icon:"⚙",level:"Basic",premium:false,
+desc:"Understand manufacturing from cell loading to dispatch.",
+lessons:[
+["Complete manufacturing flow","A typical flow: cell loading → cutting → glass and EVA preparation → stringing → layup → pre-EL → lamination → trimming → post-EL → framing → junction box → potting → curing → testing → final inspection → packing.","Learn the actual approved process flow of your factory. Sequence can differ by technology."],
+["Cell cutting and stringing","Cells are prepared and interconnected using ribbons. Stringing quality affects electrical continuity and module performance.","Check cell breakage, ribbon alignment, soldering, spacing, string length and visual workmanship."],
+["Layup and material stacking","Glass, encapsulant, cell strings and rear-side materials are arranged in the specified stack-up.","Verify BOM, material lot, orientation, cell spacing, string alignment, barcode and cleanliness."],
+["Lamination and trimming","Lamination bonds the module layers using a controlled recipe. Trimming removes excess encapsulant after lamination.","Review recipe records, vacuum, temperature, time, edge condition and material traceability."],
+["Post-lamination process","After lamination, modules may undergo EL inspection, framing, junction-box fixing, potting, curing and electrical testing.","Understand handover points between production, IPQC, VQC and FQC."]
 ]},
-{id:"iqc-ipqc",title:"IQC & IPQC",icon:"⌕",level:"Intermediate",premium:false,desc:"Incoming material verification and in-process control.",lessons:[
-["IQC responsibilities","Incoming Quality Control verifies received materials against approved specifications, purchase requirements, BOM and sampling plans.","Typical materials include cells, glass, encapsulant, backsheets, ribbons, frames, junction boxes, sealants and packing materials. Exact tests depend on the control plan."],
-["IPQC responsibilities","In-Process Quality Control verifies process parameters, material traceability, workmanship and product characteristics during manufacturing.","Record actual readings, compare with approved limits, identify abnormalities, notify responsible production or maintenance personnel, and re-verify after correction."],
-["Control plans and records","A process control sheet should define characteristic, method, frequency, sample size, equipment, specification, reaction plan and record owner.","Never invent a tolerance. Use the current approved drawing, customer specification, control plan or work instruction."]
+{
+id:"iqc-ipqc",title:"IQC & IPQC",icon:"⌕",level:"Intermediate",premium:false,
+desc:"Incoming inspection and in-process quality control.",
+lessons:[
+["IQC responsibilities","Incoming Quality Control checks received materials against approved specifications, purchase requirements, BOM and sampling plans.","Typical materials: cells, glass, EVA, backsheets, ribbons, frames, junction boxes, sealants and packing materials."],
+["Material identification","Material identification ensures the correct material, supplier, batch and revision are used.","Check labels, batch numbers, certificates, quantity, damage and storage condition."],
+["IPQC responsibilities","IPQC monitors process parameters, workmanship, traceability and product characteristics during manufacturing.","Record actual readings. Compare with approved limits. Escalate abnormalities and verify correction."],
+["Process control plan","A control plan defines the characteristic, inspection method, frequency, sample size, specification and reaction plan.","Never invent tolerances. Use approved drawings, control plans and work instructions."],
+["Nonconforming material control","Suspected nonconforming materials must be identified, segregated and controlled to prevent unintended use.","Record material, batch, quantity, defect, location, decision and authorized disposition."]
 ]},
-{id:"fqc-testing",title:"FQC & Module Testing",icon:"◉",level:"Intermediate",premium:false,desc:"Final quality control, sun simulator, Hi-Pot, EL and visual inspection.",lessons:[
-["FQC role and sequence","Final Quality Control confirms the module meets approved electrical, safety, visual, traceability and packing requirements before release.","A representative post-curing sequence may include sun simulator, Hi-Pot, EL review, RFID/data verification, 360° visual inspection, grading and packing verification. Follow the factory's approved flow."],
-["Sun simulator and FTR","A sun simulator measures the module I–V characteristics under controlled simulated sunlight. The report may include Pmax, Voc, Isc, Vmp, Imp and FF.","FTR means Final Testing Report in the factory context collected for this academy. Preserve serial-number traceability and confirm report fields against the actual system."],
-["Hi-Pot, IR and continuity","Hi-Pot checks dielectric withstand; insulation resistance (IR) evaluates electrical insulation; ground continuity checks the protective bonding path where applicable.","Voltage, leakage-current limit, test duration and acceptance criteria are product- and standard-specific. Use the approved test procedure; never copy a value from another module design."]
+{
+id:"fqc-testing",title:"FQC & Module Testing",icon:"◉",level:"Intermediate",premium:false,
+desc:"Final inspection, electrical safety, EL and sun simulator.",
+lessons:[
+["FQC role and sequence","FQC verifies electrical performance, safety, visual quality, traceability, grading and packing before product release.","A typical sequence may include sun simulator → Hi-Pot → EL → RFID/data verification → visual inspection → grading → packing verification. Follow the approved factory flow."],
+["Sun simulator working","A sun simulator measures module I-V characteristics under controlled simulated sunlight.","Understand irradiance, temperature, calibration status, golden reference module, silver module and measurement repeatability."],
+["I-V curve and FTR","The I-V curve shows the relationship between module current and voltage. FTR records test results and module traceability.","Important fields may include serial number, Pmax, Voc, Isc, Vmp, Imp and FF. Verify actual report format."],
+["Hi-Pot, IR and continuity","Hi-Pot checks dielectric withstand. Insulation resistance evaluates insulation. Ground continuity checks the protective bonding path where applicable.","Voltage, leakage limit, duration and acceptance criteria are design- and procedure-specific. Follow approved safety procedures."],
+["EL and final visual inspection","EL imaging helps identify cracks, inactive regions and electrical anomalies. Visual inspection checks physical workmanship.","Check front and rear EL, glass, cells, frame, junction box, cables, labels, cleanliness and approved grading criteria."]
 ]},
-{id:"defects",title:"Defects & Troubleshooting",icon:"⚠",level:"Intermediate",premium:false,desc:"Identify defects, segregate product and investigate causes.",lessons:[
-["EL defects","EL images can reveal cell cracks, inactive areas, dark cells, finger interruptions and interconnection or soldering anomalies.","Interpret images using the approved defect catalogue and grading criteria. An EL indication alone does not establish root cause."],
-["Visual defects and grading","Visual inspection may cover glass, cell appearance, ribbons, encapsulant, frame, junction box, cables, labels and cleanliness.","A/A2/B/scrap categories are site- or customer-specific. Apply the current approved grading matrix, not assumptions."],
-["Repair, re-test and release","A repaired module must follow the defined repair instruction and required re-test sequence before release.","Record defect, serial number, repair action, responsible person, re-test evidence and final disposition. Do not bypass required tests."]
+{
+id:"defects",title:"Defects & Troubleshooting",icon:"⚠",level:"Intermediate",
+desc:"Defect identification, segregation, repair and re-testing.",
+lessons:[
+["EL defect identification","EL images may show cell cracks, dark areas, inactive regions, finger interruptions and interconnection anomalies.","Use the approved EL defect catalogue. An image indication alone does not prove root cause."],
+["Cell and ribbon defects","Examples include broken cells, misalignment, ribbon displacement, poor soldering and string spacing issues.","Trace the defect to the process stage and check related machine, material and operator records."],
+["Lamination and visual defects","Examples include bubbles, wrinkles, delamination, foreign particles, scratches and edge abnormalities.","Check material condition, cleanliness, layup and lamination recipe records."],
+["Frame and junction box defects","Examples include frame scratches, corner gaps, junction-box damage, cable damage and poor workmanship.","Check dimensions, bonding, fixing, cable polarity and approved visual standards."],
+["Repair, re-test and disposition","A repaired module must follow the authorized repair instruction and required re-test sequence.","Record serial number, defect, repair, responsible person, re-test evidence and final disposition. Never bypass mandatory tests."]
 ]},
-{id:"quality-systems",title:"Quality Management Systems",icon:"▥",level:"Advanced",premium:false,desc:"Quality systems, standards, audits, CAPA and documentation.",lessons:[
-["Quality assurance and quality control","QA focuses on the system that prevents quality failures; QC verifies product and process conformity. Their responsibilities overlap but are not identical.","A quality system includes document control, competence, calibration, supplier controls, process control, nonconformity handling, audits and continual improvement."],
-["ISO 9001 overview","ISO 9001 specifies requirements for a quality management system. It emphasizes process approach, risk-based thinking, customer focus, performance evaluation and improvement.","Certification scope and current edition must be checked against the organization's certificate and official standard."],
-["CAPA and 8D","Corrective action addresses the cause of a detected nonconformity to prevent recurrence. Preventive/risk-based actions address potential failures.","Contain first, define the problem with evidence, identify verified root cause, implement action, verify effectiveness and update controls."]
+{
+id:"quality-systems",title:"Quality Management Systems",icon:"▥",level:"Advanced",
+desc:"ISO, audits, CAPA, calibration and document control.",
+lessons:[
+["QA and QC difference","QA focuses on preventing failures through effective systems. QC verifies whether products and processes meet requirements.","FQC is a product verification activity. QA also ensures the process and documentation are effective."],
+["ISO 9001 overview","ISO 9001 defines requirements for a quality management system and emphasizes customer focus, process approach, risk-based thinking and improvement.","Use the current edition and the organization's approved QMS documents."],
+["Calibration and equipment control","Measuring equipment must be suitable, identified and calibrated or verified as required.","Check equipment ID, calibration due date, status label, certificate and out-of-calibration reaction."],
+["CAPA and root cause","Corrective action addresses the verified cause of a detected nonconformity and prevents recurrence.","Containment → problem definition → root cause verification → corrective action → effectiveness check."],
+["Internal and customer audits","Audits evaluate whether processes and records meet defined requirements.","Prepare traceability records, inspection reports, calibration records, training records and closure evidence."]
 ]},
-{id:"qc-tools",title:"7 QC Tools & Continuous Improvement",icon:"▧",level:"Advanced",premium:false,desc:"Pareto, fishbone, histogram, control charts, check sheets and more.",lessons:[
-["Seven basic quality tools","Common tools: check sheet, histogram, Pareto chart, cause-and-effect diagram, scatter diagram, control chart and stratification/flow chart (lists vary by reference).","Select a tool based on the question. A Pareto chart prioritizes categories by frequency or impact; it does not prove root cause."],
-["5 Why and fishbone","5 Why asks successive why-questions to develop a causal chain. A fishbone diagram organizes possible causes under categories such as Man, Machine, Method, Material, Measurement and Environment.","Possible causes are hypotheses. Verify them with data, trials, observations or measurements before calling them root causes."],
-["Kaizen and 5S","Kaizen means continual improvement. 5S is commonly described as Sort, Set in order, Shine, Standardize and Sustain.","Improvements should be measurable, standardized and sustained, not just temporary housekeeping."]
+{
+id:"qc-tools",title:"7 QC Tools & Continuous Improvement",icon:"▧",level:"Advanced",
+desc:"Use quality tools to analyze problems and improve processes.",
+lessons:[
+["Seven basic QC tools","Common tools include check sheet, Pareto chart, fishbone diagram, histogram, control chart, scatter diagram and stratification or flow chart.","Choose the tool based on the problem. A Pareto chart prioritizes categories; it does not prove root cause."],
+["Check sheet and Pareto","A check sheet collects defect data consistently. A Pareto chart ranks defect categories by frequency or impact.","Record defect type, date, shift, line, model and quantity. Use the same counting method."],
+["Fishbone and 5 Why","Fishbone organizes possible causes. 5 Why explores a causal chain through repeated questioning.","Possible causes are hypotheses. Verify them with evidence before declaring root cause."],
+["Histogram and control chart","A histogram displays data distribution. A control chart monitors process variation over time.","Control limits are calculated from process data; they are not automatically the same as specification limits."],
+["Kaizen and 5S","Kaizen is continual improvement. 5S commonly means Sort, Set in order, Shine, Standardize and Sustain.","Measure the result, standardize the improvement and check whether it is sustained."]
 ]},
-{id:"reports",title:"MIS, FTR, PDI & Dispatch",icon:"▤",level:"Advanced",premium:false,desc:"Traceability, quality reporting, customer inspection and release.",lessons:[
-["Shift quality MIS","A shift MIS can summarize inspection volume, grade distribution, defect quantities, scrap, yield, rejection, target versus actual and shift-wise performance.","Ensure numerator and denominator are clearly defined. Different inspection stages can have different totals; do not compare them as if they were the same population."],
-["FTR and traceability","FTR records module-level electrical test results linked to module serial number and pallet or lot identifiers.","A lot may contain many pallets, but each module can still have its own test record. Protect customer identifiers and confidential factory data."],
-["PDI and dispatch","Pre-Delivery Inspection is a customer or customer-representative verification before dispatch, according to agreed sampling and acceptance requirements.","Record selected pallets/modules, inspection results, nonconformities, disposition and customer release evidence. Dispatch follows the authorized release process."]
+{
+id:"mis-ftr",title:"MIS, FTR, PDI & Dispatch",icon:"▤",level:"Advanced",
+desc:"Daily production reporting, traceability and dispatch control.",
+lessons:[
+["Daily quality MIS","MIS summarizes production and quality performance by shift, line, model and date.","Track input, output, accepted quantity, rejection, rework, hold and defect-wise quantity."],
+["FTR data verification","Final Test Report captures electrical test information and module identity.","Verify serial number, pallet number, model, Pmax, Isc, Voc, Vmp, Imp and FF against source records."],
+["PDI inspection","Pre-Dispatch Inspection verifies product and packing conformity before dispatch.","Check model, quantity, labels, pallet condition, packing, documents and customer-specific requirements."],
+["Packing quality","Packing protects modules during storage and transportation.","Verify approved carton, corner protectors, separators, straps, stretch film, pallet arrangement and labels."],
+["Dispatch traceability","Dispatch records connect product identity, pallet, quantity, customer and shipment documents.","Reconcile physical quantity with packing list, system records and dispatch documents."]
+]},
+{
+id:"plant-fqc",title:"Plant FQC Practical Workflow",icon:"🏭",level:"Advanced",
+desc:"Practical FQC checks across the production line.",
+lessons:[
+["Pre-FQC handover","Confirm module identity, process completion, curing status and required records before testing.","Check production handover, model, serial number, shift, line and hold status."],
+["Calibration verification","Confirm sun simulator calibration and reference-module checks according to the approved procedure.","Review calibration status, reference readings, deviation and equipment condition. Never assume a tolerance."],
+["Electrical and safety testing","Perform approved electrical performance and safety tests using authorized equipment and trained personnel.","Verify test recipe, equipment status, module connection, result and traceability. Follow electrical safety rules."],
+["Final EL and visual release","Review EL images and perform the required visual inspection before grading.","Record each defect with serial number, location, category, image or evidence and disposition."],
+["Pallet release and packing audit","Verify grade, binning, pallet quantity, labels and packing condition before release.","Reconcile system quantity, physical modules, pallet details and packing checklist."]
+]},
+{
+id:"ctm-mis",title:"CTM, Shift MIS & PDI Practice",icon:"📊",level:"Advanced",
+desc:"Quality calculations and practical shift reporting.",
+lessons:[
+["CTM loss concept","Cell-to-module (CTM) analysis compares the theoretical cell power with the measured module power.","CTM loss (%) = (Theoretical cell power − Module power) ÷ Theoretical cell power × 100. Confirm the site's calculation method."],
+["Yield and rejection","Yield indicates the proportion of accepted output from total input. Rejection rate indicates the rejected proportion.","Yield (%) = Good quantity ÷ Total input × 100. Rejection (%) = Rejected quantity ÷ Total input × 100."],
+["Shift MIS preparation","A shift report should show production, accepted output, defects, rework, rejection and pending issues.","Separate A, A2, B, scrap and hold quantities only according to the factory's grading system."],
+["Defect trend analysis","Compare defect quantities across line, shift, model and process stage to identify abnormal trends.","Use Pareto analysis and verify causes with process evidence. Do not blame an operator without investigation."],
+["PDI and dispatch reconciliation","PDI confirms the packed product matches the dispatch requirement and records.","Reconcile pallet number, module serial range, model, quantity, grade, labels and packing documents."]
 ]}
-,{id:"plant-fqc",title:"Plant FQC Practical Workflow",icon:"⌖",level:"Intermediate",premium:false,desc:"Practical finished-module inspection, defect segregation, retest and release.",lessons:[
-["FQC inspection sequence","A practical flow can include post-lamination EL review, visual inspection, final EL, electrical test review, 360-degree inspection, RFID/serial verification and packing checks. Follow the current approved plant flow.","FQC verifies conformity and traceability. Record the module serial number, inspection stage, result, defect code and disposition. Never bypass a required inspection or test."],
-["Low potting and junction-box checks","For a low-potting observation, inspect the junction-box condition and soldering, confirm the potting process record and identify the actual failure mode before deciding disposition.","Do not assume low potting automatically means poor soldering. Use the approved repair instruction and required electrical, EL and visual retests before release."],
-["Low power, frame scratch and EL segregation","For low power, review simulator conditions and IV data, then follow the approved retest and investigation route. A cosmetic frame scratch may require grading rather than repeating unrelated tests. EL defects require classification using the controlled defect catalogue.","Separate A2, B-grade, repairable and non-repairable categories only according to the current site/customer grading matrix. Record sorter outcome and final disposition."],
-["Repair, retest and final release","A repair record should identify module serial number, defect, location, repair action, operator, date, required retests and final result.","A module is not releasable merely because repair was attempted. Confirm every required retest passed and authorized clearance is recorded."]]},
-,{id:"ctm-mis",title:"CTM, Shift MIS and PDI Practice",icon:"▤",level:"Intermediate",premium:false,desc:"Understand cell-to-module loss, module-level FTR, lot/pallet traceability and shift reporting.",lessons:[
-["CTM loss calculation","CTM loss is commonly calculated as (total theoretical cell power − measured module power) ÷ total theoretical cell power × 100. Confirm the agreed cell-power basis and measurement conditions before comparing results.","Example: theoretical cell power 680 W and module Pmax 625 W gives (680−625)/680×100 = 8.09%. This is a worked example, not an acceptance limit."],
-["FTR and serial traceability","FTR means Final Testing Report in this academy's plant context. Typical fields include module serial number, module type, Pmax, Isc, Voc, FF, test date/time and status.","Keep module-level records linked to the production lot and pallet. A lot containing 50 pallets does not replace the need for individual module FTR traceability when the system requires it."],
-["Shift MIS definitions","A shift report may include production, inspection, pass, reject, rework, downgrade, defect-wise quantities, low-power count, EL issues, JB/potting/frame issues, CTM observations, PDI and packing status.","Define each denominator before calculating rejection, rework or FPY. Do not combine counts from different inspection stages as if they represent the same population."],
-["Packing slip and PDI","Verify module size, HU reference, JB cable dimensions, module type, customer-specific labels and any additional customer requirement against the current packing specification.","Sticker requirements are customer-specific. Do not infer that HU always means customer ID; confirm the meaning from the controlled packing document. Dispatch requires authorized release."]]}
 ];
 
-let completed=JSON.parse(localStorage.getItem("spqa_completed")||"[]");
-let notes=JSON.parse(localStorage.getItem("spqa_notes")||"[]");
-let currentCourse=null,currentLesson=0,quizIndex=0,quizScore=0,quizAnswered=false;
+const $ = id => document.getElementById(id);
+const main = $("main");
+let currentPage = "dashboard";
+let activeCourse = null;
+let activeLesson = 0;
+let completed = JSON.parse(localStorage.getItem("spqa_completed") || "[]");
+let notes = JSON.parse(localStorage.getItem("spqa_notes") || "{}");
+
+function saveProgress(){
+  localStorage.setItem("spqa_completed",JSON.stringify(completed));
+  updateStats();
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function lessonKey(c,i){return c.id+"-"+i;}
+function totalLessons(){return courses.reduce((n,c)=>n+c.lessons.length,0);}
+function completedCount(){return completed.length;}
+function updateStats(){
+  if($("courseCount")) $("courseCount").textContent=courses.length;
+  if($("completedCount")) $("completedCount").textContent=completedCount();
+  if($("progressPercent")) $("progressPercent").textContent=Math.round(completedCount()/totalLessons()*100)+"%";
+}
+function toast(msg){
+  const t=$("toast");
+  if(!t)return;
+  t.textContent=msg;t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2200);
+}
+function courseCard(c){
+  const done=c.lessons.filter((l,i)=>completed.includes(lessonKey(c,i))).length;
+  return `<article class="course-card">
+    <div class="course-icon">${c.icon}</div>
+    <div class="course-info"><span>${esc(c.level)}</span>
+    <h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p>
+    <small>${done}/${c.lessons.length} lessons completed</small></div>
+    <button class="primary-btn" onclick="openCourse('${c.id}')">Open course</button>
+  </article>`;
+}
+function renderDashboard(){
+  currentPage="dashboard";activeCourse=null;
+  main.innerHTML=`<section class="page-heading"><h1>Solar PV Quality Academy</h1>
+  <p>Practical learning for Solar PV Quality Engineers</p></section>
+  <section class="stats-grid">
+  <div class="stat-card"><strong>${courses.length}</strong><span>Learning modules</span></div>
+  <div class="stat-card"><strong>${completedCount()}</strong><span>Lessons completed</span></div>
+  <div class="stat-card"><strong>${Math.round(completedCount()/totalLessons()*100)}%</strong><span>Overall progress</span></div>
+  </section>
+  <h2>Continue learning</h2><div class="course-grid">${courses.slice(0,4).map(courseCard).join("")}</div>
+  <h2>All learning modules</h2><div class="course-grid">${courses.map(courseCard).join("")}</div>`;
+  updateStats();bindGoto();
+}
+function renderCourses(){
+  currentPage="courses";activeCourse=null;
+  main.innerHTML=`<section class="page-heading"><h1>Course Library</h1><p>All 10 modules are free. Complete lessons at your own pace.</p></section>
+  <div class="course-grid">${courses.map(courseCard).join("")}</div>`;
+  bindGoto();
+}
+function openCourse(id){
+  const c=courses.find(x=>x.id===id);if(!c)return;
+  activeCourse=c;activeLesson=0;renderCourseDetail();
+}
+function renderCourseDetail(){
+  const c=activeCourse;if(!c)return;
+  currentPage="lesson";
+  const done=c.lessons.filter((l,i)=>completed.includes(lessonKey(c,i))).length;
+  main.innerHTML=`<button class="back-btn" onclick="renderCourses()">← Back to courses</button>
+  <section class="page-heading"><h1>${c.icon} ${esc(c.title)}</h1><p>${esc(c.desc)}</p>
+  <p>${done} of ${c.lessons.length} lessons completed</p></section>
+  <div class="lesson-layout"><aside class="lesson-list">
+  ${c.lessons.map((l,i)=>`<button class="lesson-link ${i===activeLesson?"active":""}" onclick="showLesson(${i})">
+  ${completed.includes(lessonKey(c,i))?"✓":"○"} ${i+1}. ${esc(l[0])}</button>`).join("")}
+  </aside><section id="lessonContent"></section></div>`;
+  showLesson(activeLesson);
+}
+function showLesson(i){
+  activeLesson=i;const c=activeCourse;if(!c)return;
+  const l=c.lessons[i],key=lessonKey(c,i),isDone=completed.includes(key);
+  const box=$("lessonContent");if(!box)return;
+  box.innerHTML=`<article class="lesson-content">
+  <span>LESSON ${i+1} OF ${c.lessons.length}</span><h2>${esc(l[0])}</h2>
+  <h3>Concept</h3><p>${esc(l[1])}</p>
+  <h3>Practical quality engineer focus</h3><p>${esc(l[2])}</p>
+  <div class="lesson-actions"><button class="primary-btn" onclick="toggleLesson('${key}')">${isDone?"✓ Completed — mark incomplete":"Mark lesson complete"}</button>
+  ${i>0?`<button class="secondary-btn" onclick="showLesson(${i-1})">Previous</button>`:""}
+  ${i<c.lessons.length-1?`<button class="secondary-btn" onclick="showLesson(${i+1})">Next lesson →</button>`:""}
+  </div></article>`;
+  document.querySelectorAll(".lesson-link").forEach((b,n)=>b.classList.toggle("active",n===i));
+}
+function toggleLesson(key){
+  if(completed.includes(key))completed=completed.filter(x=>x!==key);
+  else completed.push(key);
+  saveProgress();renderCourseDetail();toast("Progress updated");
+}
+function renderCalculators(){
+  currentPage="calculators";activeCourse=null;
+  main.innerHTML=`<section class="page-heading"><h1>Quality Calculators</h1><p>Educational calculations. Follow approved plant procedures for official reporting.</p></section>
+  <div class="calculator-grid">
+  <article class="calculator-card"><h3>Fill Factor</h3>
+  <label>Pmax (W)</label><input id="ffP" type="number" step="any">
+  <label>Voc (V)</label><input id="ffVoc" type="number" step="any">
+  <label>Isc (A)</label><input id="ffIsc" type="number" step="any">
+  <button onclick="calcFF()">Calculate FF</button><p id="ffResult"></p></article>
+  <article class="calculator-card"><h3>CTM Loss</h3>
+  <label>Theoretical cell power (W)</label><input id="ctmCell" type="number" step="any">
+  <label>Measured module power (W)</label><input id="ctmModule" type="number" step="any">
+  <button onclick="calcCTM()">Calculate CTM loss</button><p id="ctmResult"></p></article>
+  <article class="calculator-card"><h3>Yield and Rejection</h3>
+  <label>Total input quantity</label><input id="yieldInput" type="number">
+  <label>Good quantity</label><input id="yieldGood" type="number">
+  <button onclick="calcYield()">Calculate</button><p id="yieldResult"></p></article>
+  <article class="calculator-card"><h3>Module Efficiency</h3>
+  <label>Module power (W)</label><input id="effPower" type="number" step="any">
+  <label>Module length (mm)</label><input id="effLength" type="number" step="any">
+  <label>Module width (mm)</label><input id="effWidth" type="number" step="any">
+  <button onclick="calcEfficiency()">Calculate efficiency</button><p id="effResult"></p>
+  <small>Assumes irradiance of 1000 W/m².</small></article>
+  </div>`;
+}
+function number(id){return Number($(id)?.value);}
+function calcFF(){
+  const p=number("ffP"),v=number("ffVoc"),i=number("ffIsc");
+  $("ffResult").textContent=v>0&&i>0&&p>=0?(p/(v*i)*100).toFixed(2)+"%":"Enter valid values.";
+}
+function calcCTM(){
+  const a=number("ctmCell"),b=number("ctmModule");
+  $("ctmResult").textContent=a>0&&b>=0?((a-b)/a*100).toFixed(2)+"%":"Enter valid values.";
+}
+function calcYield(){
+  const a=number("yieldInput"),b=number("yieldGood");
+  $("yieldResult").textContent=a>0&&b>=0&&b<=a?
+  "Yield: "+(b/a*100).toFixed(2)+"% | Rejection: "+((a-b)/a*100).toFixed(2)+"%":"Enter valid quantities.";
+}
+function calcEfficiency(){
+  const p=number("effPower"),l=number("effLength"),w=number("effWidth");
+  const area=l*w/1000000;
+  $("effResult").textContent=area>0&&p>=0?(p/(area*1000)*100).toFixed(2)+"%":"Enter valid values.";
+}
+function renderNotes(){
+  currentPage="notes";activeCourse=null;
+  main.innerHTML=`<section class="page-heading"><h1>My Study Notes</h1><p>Notes are saved only in this browser/device.</p></section>
+  <label for="noteTitle">Note title</label><input id="noteTitle" placeholder="Example: Hi-Pot observations">
+  <label for="noteText">Your notes</label><textarea id="noteText" rows="7" placeholder="Write your learning notes here..."></textarea>
+  <button class="primary-btn" onclick="saveNote()">Save note</button>
+  <h2>Saved notes</h2><div id="notesList"></div>`;
+  showNotes();
+}
+function saveNote(){
+  const title=$("noteTitle").value.trim(),body=$("noteText").value.trim();
+  if(!title||!body){toast("Enter title and note");return;}
+  notes[Date.now()]={title,body,date:new Date().toLocaleDateString()};
+  localStorage.setItem("spqa_notes",JSON.stringify(notes));
+  $("noteTitle").value="";$("noteText").value="";showNotes();toast("Note saved");
+}
+function showNotes(){
+  const box=$("notesList");if(!box)return;
+  const items=Object.entries(notes).reverse();
+  box.innerHTML=items.length?items.map(([id,n])=>`<article class="note-card"><h3>${esc(n.title)}</h3><small>${esc(n.date)}</small><p>${esc(n.body)}</p><button onclick="deleteNote('${id}')">Delete</button></article>`).join(""):"<p>No notes saved yet.</p>";
+}
+function deleteNote(id){
+  delete notes[id];localStorage.setItem("spqa_notes",JSON.stringify(notes));showNotes();
+}
 const quiz=[
-{q:"Which parameter represents maximum module output power?",a:["Voc","Pmax","Isc","FF"],correct:1,why:"Pmax is the maximum power point output under the stated test conditions."},
-{q:"What does IPQC primarily verify?",a:["Only final packing","In-process parameters and workmanship","Only customer invoices","Only dispatch vehicle"],correct:1,why:"IPQC monitors process and product characteristics while manufacturing is in progress."},
-{q:"What does a Pareto chart help a team do?",a:["Prove root cause","Prioritize the largest categories","Calibrate a tester","Measure insulation resistance"],correct:1,why:"Pareto helps prioritize categories by frequency, cost or impact; it does not prove root cause."},
-{q:"Which test evaluates insulation resistance?",a:["IR","EL","FTR","RFID"],correct:0,why:"IR stands for insulation resistance."},
-{q:"What is CTM loss comparing?",a:["Box size with pallet size","Theoretical cell power with measured module power","Voc with Isc only","Input quantity with dispatch quantity"],correct:1,why:"CTM loss compares theoretical cell power with actual module power, using the agreed formula."}
+{q:"What does Pmax represent?",a:["Open circuit voltage","Maximum power","Short circuit current"],correct:1},
+{q:"What does Hi-Pot test evaluate?",a:["Dielectric withstand","Module dimensions","Packing strength"],correct:0},
+{q:"Which tool prioritizes defect categories by frequency?",a:["Pareto chart","Histogram","5S"],correct:0},
+{q:"What is the purpose of EL inspection?",a:["Find electrical anomalies","Measure module weight","Check carton quality"],correct:0},
+{q:"What should be done with a suspected nonconforming module?",a:["Dispatch immediately","Segregate and control it","Change its label"],correct:1}
 ];
-function save(){localStorage.setItem("spqa_completed",JSON.stringify(completed));localStorage.setItem("spqa_notes",JSON.stringify(notes))}
-function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
-function lessonKey(c,l){return c+"_"+l}
-function progress(c){return Math.round(c.lessons.filter((_,i)=>completed.includes(lessonKey(c.id,i))).length/c.lessons.length*100)}
-function updateStats(){let total=courses.reduce((n,c)=>n+c.lessons.length,0);document.getElementById("courseCount").textContent=courses.length;document.getElementById("completedCount").textContent=completed.length;document.getElementById("progressPercent").textContent=Math.round(completed.length/total*100)+"%"}
-function renderDashboard(){document.getElementById("main").innerHTML=`
-<section class="welcome"><div><p class="eyebrow">SOLAR PV LEARNING PLATFORM</p><h1>Build real-world<br><span>quality expertise.</span></h1><p class="welcome-copy">Learn solar module manufacturing, testing, inspection and quality systems — from fundamentals to shop-floor practice.</p><button class="primary-btn" data-goto="courses">Explore courses <span>→</span></button></div><div class="hero-art"><div class="sun"></div><div class="panel">${"<i></i>".repeat(12)}</div><div class="hero-caption">LEARN · APPLY · IMPROVE</div></div></section>
-<section class="stats-grid"><article class="stat-card"><span class="stat-icon blue">▤</span><div><strong>${courses.length}</strong><small>Learning modules</small></div></article><article class="stat-card"><span class="stat-icon green">✓</span><div><strong>${completed.length}</strong><small>Lessons completed</small></div></article><article class="stat-card"><span class="stat-icon amber">◷</span><div><strong>${Math.round(completed.length/courses.reduce((n,c)=>n+c.lessons.length,0)*100)}%</strong><small>Overall progress</small></div></article></section>
-<section class="section-heading"><div><p class="eyebrow">YOUR LEARNING PATH</p><h2>Continue learning</h2></div><button class="text-btn" data-goto="courses">View all courses →</button></section><section class="course-grid">${courses.slice(0,3).map(courseCard).join("")}</section>
-<section class="section-heading"><div><p class="eyebrow">PRACTICAL TOOLS</p><h2>Quality engineer toolkit</h2></div></section><section class="tool-grid"><button class="tool-card" data-goto="calculators"><span>∑</span><strong>Engineering calculators</strong><small>CTM loss, FF, efficiency, yield</small></button><button class="tool-card" data-goto="notes"><span>✎</span><strong>Personal notes</strong><small>Save your shop-floor learning</small></button><button class="tool-card" data-goto="quiz"><span>✓</span><strong>Knowledge check</strong><small>Test key quality concepts</small></button></section><footer>© 2026 Solar PV Quality Academy <span>Independent learning platform · Not affiliated with any manufacturer</span></footer>`;bindGoto()}
-function courseCard(c){return `<article class="course-card" data-course="${c.id}"><div class="course-top"><span class="course-icon">${c.icon}</span><span class="tag ${c.premium?"premium":""}">${c.premium?"PREMIUM":c.level.toUpperCase()}</span></div><h3>${c.title}</h3><p>${c.desc}</p><div class="course-meta"><span>${c.lessons.length} lessons</span><span>${progress(c)}% complete</span></div><div class="progress"><span style="width:${progress(c)}%"></span></div></article>`}
-function renderCourses(){document.getElementById("main").innerHTML=`<p class="eyebrow">COURSE LIBRARY</p><h1 class="page-title">Explore courses</h1><p class="page-sub">A structured path from solar PV fundamentals to quality engineering practice.</p><div class="course-grid">${courses.map(c=>courseCard(c)).join("")}</div><footer>All learning modules are free to open. Your progress is saved in this browser on this device.</footer>`;document.querySelectorAll("[data-course]").forEach(el=>el.onclick=()=>openCourse(el.dataset.course,0))}
-function openCourse(id,index){currentCourse=courses.find(c=>c.id===id);currentLesson=index;renderLesson()}
-function renderLesson(){let c=currentCourse,[title,body,detail]=c.lessons[currentLesson];document.getElementById("main").innerHTML=`<p class="eyebrow">${c.title.toUpperCase()}</p><h1 class="page-title">${title}</h1><p class="page-sub">Lesson ${currentLesson+1} of ${c.lessons.length} · ${c.level}</p><div class="lesson-layout"><article class="lesson-body"><h2>${title}</h2><p>${body}</p><h3>Practical quality-engineering note</h3><p>${detail}</p><div class="action-row"><button class="primary-small" id="completeLesson">${completed.includes(lessonKey(c.id,currentLesson))?"Undo completion ✓":"Mark lesson complete"}</button><button class="secondary-btn" id="prevLesson" ${currentLesson===0?"disabled":""}>← Previous</button><button class="secondary-btn" id="nextLesson" ${currentLesson===c.lessons.length-1?"disabled":""}>Next lesson →</button></div></article><aside class="lesson-side"><h3>Course contents</h3><ul class="lesson-list">${c.lessons.map((x,i)=>`<li class="${i===currentLesson?"selected":""}" data-lesson="${i}">${completed.includes(lessonKey(c.id,i))?"✓ ":""}${i+1}. ${x[0]}</li>`).join("")}</ul><button class="secondary-btn" data-goto="courses">All courses</button></aside></div>`;document.querySelectorAll("[data-lesson]").forEach(el=>el.onclick=()=>{currentLesson=+el.dataset.lesson;renderLesson()});document.getElementById("completeLesson").onclick=()=>{let k=lessonKey(c.id,currentLesson);if(completed.includes(k)){completed=completed.filter(x=>x!==k)}else{completed=[...new Set([...completed,k])]}save();updateStats();renderLesson();toast(completed.includes(k)?"Lesson marked complete":"Completion undone")};document.getElementById("prevLesson").onclick=()=>{currentLesson--;renderLesson()};document.getElementById("nextLesson").onclick=()=>{currentLesson++;renderLesson()}}
-function renderCalculators(){document.getElementById("main").innerHTML=`<p class="eyebrow">PRACTICAL ENGINEERING TOOLS</p><h1 class="page-title">Calculators</h1><p class="page-sub">Enter measured values. Results are educational calculations, not product acceptance criteria.</p><div class="calc-grid">
-<div class="panel-card"><h3>CTM Loss</h3><p class="page-sub">Compare theoretical cell power with measured module Pmax.</p><div class="field"><label>Total theoretical cell power (W)</label><input id="theory" type="number" min="0" step="0.001" placeholder="e.g. 680"></div><div class="field"><label>Actual module Pmax (W)</label><input id="actual" type="number" min="0" step="0.001" placeholder="e.g. 625"></div><button class="primary-small" id="ctmCalc">Calculate CTM loss</button><div id="ctmResult"></div></div>
-<div class="panel-card"><h3>Fill Factor (FF)</h3><div class="field"><label>Pmax (W)</label><input id="pmax" type="number" step="any"></div><div class="field"><label>Voc (V)</label><input id="voc" type="number" step="any"></div><div class="field"><label>Isc (A)</label><input id="isc" type="number" step="any"></div><button class="primary-small" id="ffCalc">Calculate FF</button><div id="ffResult"></div></div>
-<div class="panel-card"><h3>Module efficiency</h3><div class="field"><label>Pmax (W)</label><input id="effP" type="number" step="any" placeholder="e.g. 625"></div><div class="field"><label>Module length (mm)</label><input id="len" type="number" step="any" placeholder="e.g. 2382"></div><div class="field"><label>Module width (mm)</label><input id="wid" type="number" step="any" placeholder="e.g. 1134"></div><div class="field"><label>Irradiance (W/m²)</label><input id="irr" type="number" value="1000"></div><button class="primary-small" id="effCalc">Calculate efficiency</button><div id="effResult"></div></div>
-<div class="panel-card"><h3>Yield and rejection</h3><div class="field"><label>Total input quantity</label><input id="inputQty" type="number" step="1"></div><div class="field"><label>Good output quantity</label><input id="goodQty" type="number" step="1"></div><div class="field"><label>Rejected quantity</label><input id="rejectQty" type="number" step="1"></div><button class="primary-small" id="yieldCalc">Calculate rates</button><div id="yieldResult"></div></div></div><footer>Formula definitions should be aligned with your plant's approved MIS definitions before operational use.</footer>`;
-document.getElementById("ctmCalc").onclick=()=>{let t=+theory.value,a=+actual.value;if(t<=0||a<0){toast("Enter valid power values");return}let v=(t-a)/t*100;ctmResult.innerHTML=result(v.toFixed(2)+"%","CTM loss = (Theoretical − Actual) ÷ Theoretical × 100")};
-document.getElementById("ffCalc").onclick=()=>{let p=+pmax.value,v=+voc.value,i=+isc.value;if(p<=0||v<=0||i<=0){toast("Enter valid values");return}ffResult.innerHTML=result((p/(v*i)*100).toFixed(2)+"%","FF = Pmax ÷ (Voc × Isc) × 100")};
-document.getElementById("effCalc").onclick=()=>{let p=+effP.value,l=+len.value,w=+wid.value,g=+irr.value;if(p<=0||l<=0||w<=0||g<=0){toast("Enter valid values");return}let area=l*w/1e6;effResult.innerHTML=result((p/(area*g)*100).toFixed(2)+"%","Efficiency = Pmax ÷ (Area × Irradiance) × 100")};
-document.getElementById("yieldCalc").onclick=()=>{let n=+inputQty.value,g=+goodQty.value,r=+rejectQty.value;if(n<=0||g<0||r<0||g+r>n){toast("Check input, good and rejected quantities");return}yieldResult.innerHTML=result("Yield: "+(g/n*100).toFixed(2)+"%","Rejection: "+(r/n*100).toFixed(2)+"% · Unaccounted: "+(n-g-r))}}
-function result(v,desc){return `<div class="result"><strong>${v}</strong><small>${desc}</small></div>`}
-function renderNotes(){document.getElementById("main").innerHTML=`<p class="eyebrow">PERSONAL LEARNING SPACE</p><h1 class="page-title">My notes</h1><p class="page-sub">Notes are stored on this device in this prototype.</p><div class="panel-card"><div class="field"><label>Note title</label><input id="noteTitle" placeholder="e.g. Hi-Pot test observations"></div><div class="field"><label>Note content</label><textarea id="noteBody" placeholder="Write your learning or shop-floor observation..."></textarea></div><button class="primary-small" id="saveNote">Save note</button></div><h2 style="font-size:16px;margin-top:24px">Saved notes</h2><div id="notesList">${notes.length?notes.map((n,i)=>`<article class="note-item"><strong>${escapeHtml(n.title)}</strong><p>${escapeHtml(n.body)}</p><button class="text-btn" data-del="${i}">Delete</button></article>`).join(""):'<div class="empty">No notes saved yet.</div>'}</div>`;document.getElementById("saveNote").onclick=()=>{let title=noteTitle.value.trim(),body=noteBody.value.trim();if(!title||!body){toast("Add a title and note");return}notes.unshift({title,body,date:new Date().toLocaleDateString()});save();renderNotes();toast("Note saved on this device")};document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{notes.splice(+b.dataset.del,1);save();renderNotes()})}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function renderQuiz(){let q=quiz[quizIndex];document.getElementById("main").innerHTML=`<p class="eyebrow">KNOWLEDGE CHECK</p><h1 class="page-title">Quick quiz</h1><p class="page-sub">Question ${quizIndex+1} of ${quiz.length} · Score ${quizScore}</p><div class="panel-card"><h3>${q.q}</h3><div id="options">${q.a.map((a,i)=>`<button class="quiz-option" data-option="${i}">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}</div><div id="quizFeedback"></div><div class="action-row"><button class="primary-small" id="quizNext" disabled>${quizIndex===quiz.length-1?"Finish quiz":"Next question"}</button></div></div>`;document.querySelectorAll("[data-option]").forEach(b=>b.onclick=()=>{if(quizAnswered)return;quizAnswered=true;let selected=+b.dataset.option,correct=selected===q.correct;if(correct)quizScore++;document.querySelectorAll("[data-option]").forEach(x=>{x.disabled=true;if(+x.dataset.option===q.correct)x.classList.add("chosen")});quizFeedback.innerHTML=`<div class="result"><strong>${correct?"Correct":"Not quite"}</strong><small>${q.why}</small></div>`;quizNext.disabled=false});document.getElementById("quizNext").onclick=()=>{if(quizIndex===quiz.length-1){document.getElementById("main").innerHTML=`<div class="panel-card"><p class="eyebrow">QUIZ COMPLETE</p><h1 class="page-title">Your score: ${quizScore}/${quiz.length}</h1><p class="page-sub">Review the lessons and try again to improve your understanding.</p><button class="primary-small" id="retry">Retry quiz</button></div>`;document.getElementById("retry").onclick=()=>{quizIndex=0;quizScore=0;quizAnswered=false;renderQuiz()}}else{quizIndex++;quizAnswered=false;renderQuiz()}}}
-function renderAbout(){document.getElementById("main").innerHTML=`<p class="eyebrow">ABOUT THE PLATFORM</p><h1 class="page-title">Solar PV Quality Academy</h1><div class="panel-card"><h3>Purpose</h3><p class="page-sub">An independent learning platform for solar PV manufacturing and quality engineering. Content is educational and must be checked against current approved standards, customer specifications and factory procedures before use at work.</p><h3>Prototype status</h3><ul class="lesson-body"><li>Installable PWA structure and offline cache</li><li>English learning content and course navigation</li><li>Device-local notes and progress tracking</li><li>Basic engineering calculators and quiz</li><li>All modules available free</li></ul><h3>Not active yet</h3><p class="page-sub">Cloud accounts, secure owner admin portal, paid subscriptions, payment gateway, synchronized notes and production-grade content publishing require backend services and deployment configuration.</p><h3>Confidentiality</h3><p class="page-sub">Do not upload confidential factory documents, customer information, serial numbers or proprietary specifications to public lessons without authorization.</p></div>`}
-function bindGoto(){document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>navigate(b.dataset.goto))}
-function navigate(page){document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));document.getElementById("sidebar").classList.remove("open");if(page==="dashboard")renderDashboard();if(page==="courses")renderCourses();if(page==="calculators")renderCalculators();if(page==="notes")renderNotes();if(page==="quiz"){quizIndex=0;quizScore=0;quizAnswered=false;renderQuiz()}if(page==="about")renderAbout();window.scrollTo(0,0)}
-document.querySelectorAll(".nav-item").forEach(b=>b.onclick=()=>navigate(b.dataset.page));document.getElementById("menuBtn").onclick=()=>document.getElementById("sidebar").classList.toggle("open");renderDashboard();updateStats();
-let deferredPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;installBtn.hidden=false});installBtn.onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt=null;installBtn.hidden=true};
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+function renderQuiz(){
+  currentPage="quiz";activeCourse=null;
+  main.innerHTML=`<section class="page-heading"><h1>Quick Knowledge Quiz</h1><p>Test your Solar PV quality knowledge.</p></section>
+  <form id="quizForm">${quiz.map((q,i)=>`<article class="quiz-card"><h3>${i+1}. ${esc(q.q)}</h3>
+  ${q.a.map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${esc(a)}</label>`).join("")}</article>`).join("")}
+  <button type="button" class="primary-btn" onclick="checkQuiz()">Submit answers</button></form><p id="quizResult"></p>`;
+}
+function checkQuiz(){
+  let score=0;
+  quiz.forEach((q,i)=>{const a=document.querySelector('input[name="q'+i+'"]:checked');if(a&&Number(a.value)===q.correct)score++;});
+  $("quizResult").textContent="Your score: "+score+" / "+quiz.length+". Review the lessons and try again.";
+}
+function renderAbout(){
+  currentPage="about";activeCourse=null;
+  main.innerHTML=`<section class="page-heading"><h1>About the Academy</h1>
+  <p>Solar PV Quality Academy is a free learning resource for Solar PV quality professionals.</p></section>
+  <article class="lesson-content"><h2>Learning modules</h2>
+  <p>10 modules covering PV fundamentals, manufacturing, IQC, IPQC, FQC, electrical testing, defects, QMS, QC tools, MIS, FTR, PDI and dispatch.</p>
+  <h2>Important limitations</h2>
+  <p>This is a front-end learning prototype. Progress and notes are stored in the current browser/device and do not sync to other devices.</p>
+  <p>All plant limits, test values and acceptance criteria must be verified using current approved controlled documents, product design, customer requirements and safety procedures.</p>
+  <p>Do not enter confidential factory or customer information.</p></article>`;
+}
+function bindGoto(){
+  document.querySelectorAll(".nav-item").forEach(b=>{
+    b.onclick=()=>navigate(b.dataset.page);
+  });
+}
+function navigate(page){
+  if(page==="dashboard")renderDashboard();
+  else if(page==="courses")renderCourses();
+  else if(page==="calculators")renderCalculators();
+  else if(page==="notes")renderNotes();
+  else if(page==="quiz")renderQuiz();
+  else if(page==="about")renderAbout();
+  document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+}
+window.openCourse=openCourse;
+window.showLesson=showLesson;
+window.toggleLesson=toggleLesson;
+window.navigate=navigate;
+window.calcFF=calcFF;
+window.calcCTM=calcCTM;
+window.calcYield=calcYield;
+window.calcEfficiency=calcEfficiency;
+window.saveNote=saveNote;
+window.deleteNote=deleteNote;
+window.checkQuiz=checkQuiz;
+
+if($("menuBtn"))$("menuBtn").onclick=()=>$("sidebar")?.classList.toggle("open");
+if($("installBtn"))$("installBtn").style.display="none";
+renderDashboard();
+bindGoto();
