@@ -248,7 +248,7 @@ function showLesson(i){
     }
   ];
 
-  const detail=courseIndex===3?fqcLessons[i]:null;
+  const detail=c.title==="FQC & Module Testing"?fqcLessons[i]:null;
 
   box.innerHTML=`<article class="lesson-content">
     <span>LESSON ${i+1} OF ${c.lessons.length}</span>
